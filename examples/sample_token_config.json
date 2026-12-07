@@ -1,0 +1,13 @@
+{
+  "header": {"alg": "HS256", "typ": "JWT"},
+  "claims": {
+    "iss": "https://auth.bank.example",
+    "aud": "https://api.bank.example",
+    "iat": 1700000000,
+    "exp": 1700003600
+  },
+  "oauth_metadata": {
+    "code_challenge_methods_supported": ["plain", "S256"],
+    "require_pushed_authorization_requests": false
+  }
+}
