@@ -38,5 +38,19 @@ class TestFapiAuditor(unittest.TestCase):
         self.assertEqual(audit_oauth_metadata(metadata), [])
 
 
+    def test_missing_typ_header_is_flagged(self) -> None:
+        header = {"alg": "ES256"}
+        claims = {
+            "iss": "https://auth.bank.example",
+            "aud": "https://api.bank.example",
+            "iat": 1700000000,
+            "exp": 1700000300,
+            "jti": "nonce-1",
+            "cnf": {"x5t#S256": "thumbprint"},
+        }
+        findings = audit_jwt_payload(header, claims)
+        self.assertEqual([f.rule_id for f in findings], ["FAPI-TYP-001"])
+
+
 if __name__ == "__main__":
     unittest.main()
