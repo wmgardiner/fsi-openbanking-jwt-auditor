@@ -76,4 +76,15 @@ def audit_jwt_payload(header: Dict[str, Any], claims: Dict[str, Any]) -> List[Fa
             )
         )
 
+    typ = str(header.get("typ", "")).strip()
+    if typ not in {"JWT", "at+jwt", "oauth-authz-req+jwt"}:
+        findings.append(
+            FapiFinding(
+                "FAPI-TYP-001",
+                "medium",
+                f"Unexpected or missing JWT typ header '{typ or 'unset'}'.",
+                "RFC 8725 Section 3.11 / FAPI 2.0",
+            )
+        )
+
     return findings
